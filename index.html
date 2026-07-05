@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Khaoula Ettijani — AI &amp; Cybersecurity Engineering Student</title>
+<meta name="description" content="AI & Cybersecurity Engineering student focused on IAM, GRC/Audit, SOC and security engineering. Seeking a 2026 PFE internship." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="dot">&gt;</span> khaoula.ettijani</div>
+    <button class="navtoggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
+    <ul class="navlinks" id="navLinks">
+      <li><a href="#about" data-en="About" data-fr="À propos">About</a></li>
+      <li><a href="#focus" data-en="Focus" data-fr="Focus">Focus</a></li>
+      <li><a href="#skills" data-en="Skills" data-fr="Compétences">Skills</a></li>
+      <li><a href="#projects" data-en="Projects" data-fr="Projets">Projects</a></li>
+      <li><a href="#labs" data-en="Labs" data-fr="Labs">Labs</a></li>
+      <li><a href="#ctf" data-en="CTF" data-fr="CTF">CTF</a></li>
+      <li><a href="#certifications" data-en="Certifications" data-fr="Certifications">Certifications</a></li>
+      <li><a href="#roadmap" data-en="Roadmap" data-fr="Feuille de route">Roadmap</a></li>
+      <li><a href="#experience" data-en="Experience" data-fr="Expérience">Experience</a></li>
+      <li><a href="#blog" data-en="Notes" data-fr="Notes">Notes</a></li>
+      <li><a href="#contact" data-en="Contact" data-fr="Contact">Contact</a></li>
+    </ul>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button id="langEn" class="active" onclick="setLang('en')">EN</button>
+      <button id="langFr" onclick="setLang('fr')">FR</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-eyebrow" data-en="Open to PFE internships · 2026" data-fr="Ouverte aux stages PFE · 2026">Open to PFE internships · 2026</div>
+    <h1 id="heroName">Khaoula Ettijani</h1>
+    <p class="hero-tagline" id="heroTagline"></p>
+    <p class="hero-value" id="heroValue"></p>
+    <p class="hero-pfe" id="heroPfe"></p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary" data-en="View Projects" data-fr="Voir les projets">View Projects</a>
+      <a id="heroGithub" href="#" target="_blank" rel="noopener" class="btn btn-secondary" data-en="View GitHub" data-fr="Voir GitHub">View GitHub</a>
+      <a id="heroCv" href="#" class="btn btn-secondary" data-en="Download CV" data-fr="Télécharger le CV">Download CV</a>
+      <a href="#contact" class="btn btn-secondary" data-en="Contact Me" data-fr="Me contacter">Contact Me</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label" data-en="01 — About" data-fr="01 — À propos">01 — About</div>
+      <h2 data-en="Who I am" data-fr="Qui je suis">Who I am</h2>
+    </div>
+    <div id="aboutText" style="max-width:70ch; display:flex; flex-direction:column; gap:14px; font-size:15px; color:var(--ink-soft);"></div>
+  </div>
+</section>
+
+<!-- ============ CURRENT FOCUS ============ -->
+<section class="section" id="focus">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label" data-en="02 — Right Now" data-fr="02 — En ce moment">02 — Right Now</div>
+      <h2 data-en="Current focus" data-fr="Focus actuel">Current focus</h2>
+      <p data-en="What I'm actively working on this month." data-fr="Ce sur quoi je travaille activement ce mois-ci.">What I'm actively working on this month.</p>
+    </div>
+    <div class="focus-grid" id="focusGrid"></div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="section" id="skills">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label" data-en="03 — Skills" data-fr="03 — Compétences">03 — Skills</div>
+      <h2 data-en="Skills, honestly leveled" data-fr="Compétences, évaluées honnêtement">Skills, honestly leveled</h2>
+      <p data-en="Every skill is labeled by how I actually acquired it — not assumed mastery." data-fr="Chaque compétence est étiquetée selon la façon dont je l'ai réellement acquise — pas une maîtrise supposée.">Every skill is labeled by how I actually acquired it — not assumed mastery.</p>
+    </div>
+    <div class="skills-grid" id="skillsGrid"></div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label" data-en="04 — Projects" data-fr="04 — Projets">04 — Projects</div>
+      <h2 data-en="Projects, as evidence" data-fr="Projets, comme preuves">Projects, as evidence</h2>
+      <p data-en="Each card states its real status. Nothing here is presented as finished unless it is." data-fr="Chaque carte indique son statut réel. Rien n'est présenté comme terminé si ce n'est pas le cas.">Each card states its real status. Nothing here is presented as finished unless it is.</p>
+    </div>
+    <div class="filter-row" id="projectFilters"></div>
+    <div class="card-grid" id="projectsGrid"></div>
+  </div>
+</section>
+
+<!-- ============ LABS ============ -->
+<section class="section" id="labs">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label" data-en="05 — Labs" data-fr="05 — Labs">05 — Labs</div>
+      <h2 data-en="Weekly labs" data-fr="Labs hebdomadaires">Weekly labs</h2>
+      <p data-en="Hands-on practice across networking, Linux, Windows, IAM, web security, SOC/logs, forensics and audit evidence." data-fr="Pratique en réseaux, Linux, Windows, IAM, sécurité web, SOC/logs, forensic et preuves d'audit.">Hands-on practice across networking, Linux, Windows, IAM, web security, SOC/logs, forensics and audit evidence.</p>
+    </div>
+    <div class="card-grid" id="labsGrid"></div>
+  </div>
+</section>
+
+<!-- ============ CTF ============ -->
+<section class="section" id="ctf">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label" data-en="06 — CTF" data-fr="06 — CTF">06 — CTF</div>
+      <h2 data-en="CTF practice" data-fr="Pratique CTF">CTF practice</h2>
+      <p data-en="Ethical, learning-oriented practice. Year 1 on PicoCTF, progressing to TryHackMe (Y2–3) and Hack The Box (Y4–5)." data-fr="Pratique éthique et orientée apprentissage. Année 1 sur PicoCTF, puis TryHackMe (A2–3) et Hack The Box (A4–5).">Ethical, learning-oriented practice. Year 1 on PicoCTF, progressing to TryHackMe (Y2–3) and Hack The Box (Y4–5).</p>
+    </div>
+    <div class="card-grid" id="ctfGrid"></div>
+  </div>
+</section>
+
+<!-- ============ CERTIFICATIONS ============ -->
+<section class="section" id="certifications">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label" data-en="07 — Certifications" data-fr="07 — Certifications">07 — Certifications</div>
+      <h2 data-en="Certifications" data-fr="Certifications">Certifications</h2>
+      <p data-en="Separated by real status — nothing planned is shown as completed." data-fr="Séparées par statut réel — rien de planifié n'est présenté comme terminé.">Separated by real status — nothing planned is shown as completed.</p>
+    </div>
+    <div class="cert-columns" id="certColumns"></div>
+  </div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section class="section" id="roadmap">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label" data-en="08 — Roadmap" data-fr="08 — Feuille de route">08 — Roadmap</div>
+      <h2 data-en="Five-year direction" data-fr="Direction sur cinq ans">Five-year direction</h2>
+    </div>
+    <div class="roadmap" id="roadmapList"></div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="section" id="experience">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label" data-en="09 — Experience" data-fr="09 — Expérience">09 — Experience</div>
+      <h2 data-en="Experience" data-fr="Expérience">Experience</h2>
+    </div>
+    <div id="experienceList"></div>
+  </div>
+</section>
+
+<!-- ============ BLOG / NOTES ============ -->
+<section class="section" id="blog">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label" data-en="10 — Notes" data-fr="10 — Notes">10 — Notes</div>
+      <h2 data-en="Lab reports &amp; case studies" data-fr="Rapports de lab &amp; études de cas">Lab reports &amp; case studies</h2>
+      <p data-en="A future home for write-ups and reflections. Placeholders for now." data-fr="Un futur espace pour les write-ups et réflexions. Pour l'instant, des placeholders.">A future home for write-ups and reflections. Placeholders for now.</p>
+    </div>
+    <div class="blog-grid" id="blogGrid"></div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <div>
+        <h2 data-en="Let's talk PFE opportunities" data-fr="Parlons opportunités de PFE">Let's talk PFE opportunities</h2>
+        <p id="contactPfe"></p>
+        <p style="font-family: var(--font-mono); font-size:13px; color:#9FB3C8; margin-top:10px;" id="contactLocation"></p>
+      </div>
+      <div class="contact-links">
+        <a id="contactEmail" href="#"></a>
+        <a id="contactLinkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a id="contactGithub" href="#" target="_blank" rel="noopener">GitHub</a>
+        <a id="contactCv" href="#" data-en="Download CV" data-fr="Télécharger le CV">Download CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span data-en="Built and maintained monthly." data-fr="Construit et mis à jour chaque mois.">Built and maintained monthly.</span>
+    &nbsp;·&nbsp; <span id="footerYear"></span>
+  </div>
+</footer>
+
+<script src="data/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
