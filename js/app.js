@@ -25,10 +25,10 @@ function statusBadge(status) {
   return `<span class="badge badge-${status}">${label}</span>`;
 }
 
-function levelBadge(levelKey) {
-  const label = SKILL_LEVEL_LABELS[levelKey] ? t(SKILL_LEVEL_LABELS[levelKey]) : levelKey;
-  return `<span class="badge-level">${label}</span>`;
-}
+// function levelBadge(levelKey) {
+  // const label = SKILL_LEVEL_LABELS[levelKey] ? t(SKILL_LEVEL_LABELS[levelKey]) : levelKey;
+  //return `<span class="badge-level">${label}</span>`;
+//}
 
 /* ---------- HERO ---------- */
 function renderHero() {
@@ -67,7 +67,7 @@ function renderSkills() {
     card.appendChild(el("h3", null, t(cat.category)));
     cat.items.forEach(item => {
       const row = el("div", "skill-row");
-      row.innerHTML = `<span class="skill-name">${item.name}</span>${levelBadge(item.level)}`;
+       row.innerHTML = `<span class="skill-name">${item.name}`;
       card.appendChild(row);
     });
     grid.appendChild(card);
@@ -93,7 +93,7 @@ function projectLinks(links) {
 function renderProjectFilters() {
   const bar = document.getElementById("projectFilters");
   bar.innerHTML = "";
-  const statuses = ["all", "completed", "in_progress", "rebuilding", "planned"];
+  const statuses = ["all", "completed", "in_progress", "planned"];
   statuses.forEach(s => {
     const btn = el("button", "filter-btn" + (activeProjectFilter === s ? " active" : ""));
     btn.textContent = s === "all"
@@ -177,9 +177,9 @@ function renderCertifications() {
   const wrap = document.getElementById("certColumns");
   wrap.innerHTML = "";
   const groups = [
-    { key: "completed", label: { en: "Completed", fr: "Terminées" } },
+    // { key: "completed", label: { en: "Completed", fr: "Terminées" } },
     { key: "in_progress", label: { en: "In Progress", fr: "En cours" } },
-    { key: "planned", label: { en: "Planned", fr: "Planifiées" } }
+    // { key: "planned", label: { en: "Planned", fr: "Planifiées" } }
   ];
   groups.forEach(g => {
     const col = el("div", "cert-col");
@@ -201,10 +201,12 @@ function renderCertifications() {
 /* ---------- ROADMAP ---------- */
 function renderRoadmap() {
   const wrap = document.getElementById("roadmapList");
+  if (!wrap || !SITE.roadmap) return;
+
   wrap.innerHTML = "";
   SITE.roadmap.forEach(r => {
     const row = el("div", "roadmap-row");
-    row.innerHTML = `<div class="roadmap-year">${r.year}</div><div class="roadmap-text">${t(r)}</div>`;
+    row.innerHTML = `<div class="roadmap-year">${r.year}</div><div class="roadmap-text">${t(r.text || r)}</div>`;
     wrap.appendChild(row);
   });
 }
@@ -212,15 +214,20 @@ function renderRoadmap() {
 /* ---------- EXPERIENCE ---------- */
 function renderExperience() {
   const wrap = document.getElementById("experienceList");
+  if (!wrap || !SITE.experience) return;
+
   wrap.innerHTML = "";
+
   SITE.experience.forEach(e => {
     const item = el("div", "exp-item");
-    const bullets = e.bullets[currentLang].map(b => `<li>${b}</li>`).join("");
+    const bullets = e.bullets?.[currentLang] || e.bullets?.en || [];
+
     item.innerHTML = `
-      <h3 class="exp-role">${t(e.role)} ${statusBadge(e.status)}</h3>
+      <!-- h3 class="exp-role">${t(e.role)} ${statusBadge(e.status)}</h3 -->
       <div class="exp-org">${e.org} · ${e.period}</div>
-      <ul>${bullets}</ul>
+      <ul>${bullets.map(b => `<li>${b}</li>`).join("")}</ul>
     `;
+
     wrap.appendChild(item);
   });
 }
@@ -228,6 +235,8 @@ function renderExperience() {
 /* ---------- BLOG ---------- */
 function renderBlog() {
   const grid = document.getElementById("blogGrid");
+  if (!grid || !SITE.blogPlaceholders) return;
+
   grid.innerHTML = "";
   SITE.blogPlaceholders.forEach(b => {
     const card = el("div", "blog-card");
@@ -276,9 +285,12 @@ function renderAll() {
   renderLabs();
   renderCtf();
   renderCertifications();
-  renderRoadmap();
-  renderExperience();
-  renderBlog();
+
+  // Only call these if the sections exist in HTML
+  if (document.getElementById("roadmapList")) renderRoadmap();
+  if (document.getElementById("experienceList")) renderExperience();
+  if (document.getElementById("blogGrid")) renderBlog();
+
   renderContact();
   renderFooter();
 }
